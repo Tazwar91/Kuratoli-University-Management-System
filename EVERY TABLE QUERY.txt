@@ -1,0 +1,72 @@
+create table Employee_info (e_id varchar2(30) primary key, e_name varchar2(30) ,e_sal number)
+
+create table Employee_adress (e_add_id varchar2(30) primary key not null,e_street varchar2(30) ,e_city varchar2(30), e_zipcode number)
+
+create table University_adress (u_add_id varchar2(30) primary key not null,u_street varchar2(30) ,u_city varchar2(30), u_zipcode number)
+
+create table Student_info (s_id varchar2(30) primary key not null,s_name varchar2(30) not null,s_dob varchar2(20) not null,cgpa number)               
+
+create table programme_info(pr_id varchar2(30) primary key, pr_name varchar2(40)); 
+
+create table department_info(dept_id varchar2(30) primary key, dept_name varchar2(40) not null) 
+
+create table OFFICER_info(officer_id varchar2(30) primary key, officer_name varchar2(40) not null) 
+
+create table employee_skills(e_id varchar2(30) primary key,e_skill varchar2(30));
+
+create table University_info ( u_id varchar2(30) primary key, u_name varchar2(30) not null , u_add_id varchar2(30) unique,foreign key(u_add_id) references University_adress(u_add_id))
+
+create table STUDENT_ADDRESS ( s_add_id varchar2(30) primary key ,street varchar2(30) ,city varchar2(30) ,zipcode number )
+
+create table PROFESSOR_INFO (p_id varchar2(30) primary key,p_name varchar2(30)not null , p_sal number )
+
+create table PROFESSOR_ADDRESS (p_add_id varchar2(30) primary key , city varchar2(30), zipcode varchar2(30),p_sal number)
+
+create table COURSE_INFO (c_id varchar2(30) primary key , c_name varchar2(30)not null ,credit number)
+
+create table employee_add_id(e_id varchar2(30) not null, e_add_id varchar2(30) not null, foreign key (e_id) references EMPLOYEE_INFO(e_id), foreign key (e_add_id) references EMPLOYEE_ADRESS(e_add_id))
+
+create table university_employee_id(u_id varchar2(10),e_id varchar2(20), foreign key (u_id) references UNIVERSITY_INFO(u_id), foreign key (e_id) references EMPLOYEE_INFO(e_id));
+
+create table PROGRAMME_DEPARTMENT_ID( dept_id varchar2(20),p_id varchar2(20), foreign key (dept_id) references DEPARTMENT_INFO(dept_id), foreign key (p_id) references PROGRAMME_INFO(pr_id));
+
+create table Student_phone ( s_id varchar2(30) ,s_phone number , foreign key (s_id) references Student_info(s_id));
+
+create table Student_add_id (  s_id varchar2(30),s_add_id varchar2(30),foreign key (s_id) references Student_info(s_id),foreign key (s_add_id) references Student_address(s_add_id));
+
+create table Student_section ( sec_id varchar2(30) primary key , sec_name varchar2(30) not null unique, s_id varchar2(30),foreign key (s_id) references Student_info(s_id));
+
+create table Professor_phone ( p_id varchar2(30), p_phone number, foreign key (p_id) references Professor_info(p_id));
+
+create table Professor_add_id (  p_id varchar2(30),p_add_id varchar2(30),foreign key (p_id) references Professor_info(p_id),foreign key (p_add_id) references Professor_address(p_add_id));
+
+create table Professor_section ( sec_id varchar2(30) primary key, sec_name varchar2(30) not null, p_id varchar2(30),foreign key (p_id) references Professor_info(p_id));
+
+create table Course_professor_id ( c_id varchar2(30) , p_id varchar2(30),foreign key (p_id) references Professor_info(p_id),foreign key (c_id) references Course_info(c_id));
+
+create tabale Student_fees ( f_id varchar2(10) primary key , f_date date , f_ammount number, s_id varchar2(30),foreign key (s_id) references Student_info(s_id));
+
+create table Programme_university_id ( pr_id varchar2(30) , u_id varchar2(30) ,foreign key (pr_id) references Programme_info(pr_id),foreign key (u_id) references University_info(u_id));
+
+create table Programme_Student_id ( pr_id varchar2(30) , s_id varchar2(30) ,foreign key (pr_id) references Programme_info(pr_id),foreign key (s_id) references Student_info(s_id));
+
+create table Programme_department_id ( pr_id varchar2(30) , dept_id varchar2(30) ,foreign key (pr_id) references Programme_info(pr_id),foreign key (dept_id) references Department_info(dept_id));
+
+create table Department_course_id ( dept_id varchar2(30) , c_id varchar2(30) ,foreign key (dept_id) references Department_info(dept_id),foreign key (c_id) references Course_info(c_id));
+
+create table Student_course_id ( s_id varchar2(30) , c_id varchar2(30) ,foreign key (s_id) references Student_info(s_id),foreign key (c_id) references Course_info(c_id));
+
+create table Programme_department (pr_id varchar2(30),dept_id varchar2(30),foreign key (pr_id) references Programme_info(pr_id),foreign key (dept_id) references Department_info(dept_id));
+
+create table University_officer (officer_id varchar2(30) primary key , officer_name varchar2(30) not null ,u_id varchar2(30) ,foreign key (u_id) references University_info(u_id));
+
+create table Professor_employee (p_id varchar2(30) , e_id varchar2(30),foreign key (p_id) references Professor_info(p_id),foreign key (e_id) references Employee_info(e_id));
+
+create table Officer_fee_id(officer_id varchar2(30), f_id varchar2(10) primary key , f_date date not null , f_ammount number not null , foreign key  (officer_id) references Officer_info(officer_id));
+
+create table Professor_phone (p_id varchar2(30), p_phone number , foreign key (p_id) references Professor_info(p_id));
+
+
+create table Professor_phone (p_id varchar2(30), p_phone multivalue_type, foreign key(p_id) references Professor_info(p_id)) NESTED table p_phone store as phone_number_table;
+
+create table Student_phone ( s_id varchar2(30) ,s_phone multivalue_type , foreign key (s_id) references Student_info(s_id))NESTED table s_phone store as phone_number_table1;
